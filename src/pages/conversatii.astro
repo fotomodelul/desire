@@ -1,0 +1,10 @@
+---
+import ChatWorkspace from '@/components/ChatWorkspace';
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Canale și conversații | Chat DesireNET" description="Explorează canalele #trivia, #modele și #scrabble și interfața pentru mesaje private a webchatului DesireNET." chat>
+  <main id="continut" class="site-width workspace">
+    <ChatWorkspace client:load />
+  </main>
+</Layout>

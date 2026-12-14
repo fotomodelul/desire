@@ -1,0 +1,49 @@
+{
+  "name": "base-astro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint \"**/*.{js,jsx,ts,tsx,astro}\"",
+    "format": "yarn lint --fix && prettier \"**/*.{js,jsx,ts,tsx,astro,json,css}\" --write"
+  },
+  "dependencies": {
+    "@astrojs/react": "^6.0.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.0.6",
+    "clsx": "^2.1.1",
+    "posthog-js": "^1.373.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@babel/core": "^7.25.2",
+    "@eslint/compat": "^1.4.1",
+    "@eslint/js": "^8.57.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-astro": "^1.3.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.2.0",
+    "prettier": "^3.2.5",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.6.0",
+    "tailwindcss": "^4.2.2",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.33.1"
+  },
+  "packageManager": "yarn@4.19.0",
+  "lint-staged": {
+    "*.{ts,tsx,mjs,js,jsx,astro,css,yml,json,md}": [
+      "prettier --write --cache --cache-location .prettier-cache"
+    ]
+  }
+}

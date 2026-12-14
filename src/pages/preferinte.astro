@@ -1,0 +1,62 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Preferințe | Chat DesireNET" description="Alege tema luminoasă sau întunecată în chatul DesireNET și salvează-ți nickname-ul pe acest dispozitiv.">
+  <main id="continut" class="site-width basic-page preferences-page">
+    <h1>Preferințe</h1>
+    <p>Alege cum arată chatul și ce păstrezi pe acest dispozitiv.</p>
+    <section class="preferences-card" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Aspect</h2>
+      <p>Alege tema care ți se potrivește.</p>
+      <fieldset class="theme-options">
+        <legend class="sr-only">Tema chatului</legend>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="dark" checked />
+          <span class="theme-sample sample-dark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Temă întunecată</span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="light" />
+          <span class="theme-sample sample-light" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Temă luminoasă</span>
+        </label>
+      </fieldset>
+    </section>
+    <section class="preferences-card nickname-preferences" aria-labelledby="nickname-title">
+      <div>
+        <h2 id="nickname-title">Nickname</h2>
+        <label for="remember-nickname">Reține nickname-ul pentru vizitele viitoare</label>
+      </div>
+      <input id="remember-nickname" type="checkbox" role="switch" checked />
+    </section>
+    <p class="preference-notice" role="status"></p>
+    <a class="quiet-link" href="/conversatii/">Mergi la conversații <span aria-hidden="true">→</span></a>
+  </main>
+</Layout>
+
+<script>
+  import { nicknamePreference, setNicknamePreference, setTheme } from '@/lib/chat/preferences';
+
+  const notice = document.querySelector('.preference-notice');
+  const savedTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+  document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach((option) => {
+    option.checked = option.value === savedTheme;
+    option.addEventListener('change', () => {
+      if (!option.checked) return;
+      const saved = setTheme(option.value === 'light' ? 'light' : 'dark');
+      if (notice) notice.textContent = saved ? 'Tema a fost salvată.' : 'Tema a fost schimbată pentru această vizită.';
+    });
+  });
+
+  const remember = document.querySelector<HTMLInputElement>('#remember-nickname');
+  if (remember) {
+    remember.checked = nicknamePreference();
+    remember.addEventListener('change', () => {
+      const saved = setNicknamePreference(remember.checked);
+      if (!saved) remember.checked = nicknamePreference();
+      if (notice) notice.textContent = saved ? 'Preferința a fost salvată.' : 'Browserul nu a permis salvarea preferinței.';
+    });
+  }
+</script>

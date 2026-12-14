@@ -1,0 +1,114 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { startingChannels } from '@/lib/chat/channels';
+
+const title = 'Chat Apropo pe DesireNET | Chat românesc online';
+const description = 'Intră pe Chat Apropo, comunitatea DesireNET de chat online în română pentru România și diaspora. Alege un nickname și alătură-te conversației.';
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'DesireNET',
+  alternateName: ['Chat Apropo', 'Apropo Chat', 'Chat DesireNET'],
+  url: Astro.site ? new URL('/', Astro.site).href : '/',
+  inLanguage: 'ro',
+  description,
+};
+---
+
+<Layout
+  {title}
+  {description}
+  keywords="chat apropo, apropo chat, chat romanesc, chat românesc, chat romania, chat România, chat online, chat DesireNET"
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(website).replace(/</gu, '\u003c')}></script>
+  <main id="continut" class="welcome-page">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="orbit orbit-large"></div><div class="orbit orbit-small"></div>
+        <span class="hero-star star-one">✧</span><span class="hero-star star-two">✦</span>
+        <span class="hero-star star-three">✧</span><span class="hero-star star-four">✦</span>
+        <span class="float-bubble bubble-left"><i></i><i></i><i></i></span>
+        <span class="float-bubble bubble-right"><i></i><i></i></span>
+      </div>
+      <div class="welcome-hero">
+        <div class="hero-icon" aria-hidden="true">
+          <span class="hero-icon-back"></span>
+          <span class="hero-icon-front"><i></i><i></i><i></i></span>
+        </div>
+        <h1 id="welcome-title">DESIRENET</h1>
+        <p class="hero-tagline">Comunitatea ta de chat!</p>
+        <p class="hero-description">Pe Chat Apropo intri cu un nickname și vorbești în română cu oameni din țară și din diaspora.</p>
+        <section class="entry-card" aria-labelledby="entry-title">
+          <h2 id="entry-title">Alege-ți un nickname</h2>
+          <p>Așa te vor vedea ceilalți în conversații.</p>
+          <form id="welcome-entry" action="/conversatii/" method="get">
+            <label class="sr-only" for="nickname">Nickname</label>
+            <div class="nickname-field"><span aria-hidden="true">@</span><input id="nickname" required maxlength="32" name="nickname" type="text" spellcheck="false" autocomplete="nickname" placeholder="Scrie nickname-ul tău" /></div>
+            <button class="primary-button" type="submit"><span class="mini-bubble" aria-hidden="true"></span> INTRĂ PE CHAT <span class="entry-arrow" aria-hidden="true">→</span></button>
+          </form>
+        </section>
+        <section class="channel-preview" aria-labelledby="channel-preview-title">
+          <h2 id="channel-preview-title">CANALE LA CONECTARE</h2>
+          <ul>
+            {startingChannels.map(({ name }) => (
+              <li><a href={`/conversatii/?canal=${encodeURIComponent(name.slice(1))}`}><span aria-hidden="true">#</span>{name.slice(1)}</a></li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="ghid-chat" class="site-width chat-guide" aria-labelledby="chat-guide-title">
+      <div class="chat-guide-intro">
+        <h2 id="chat-guide-title">Chat online în România și în diaspora</h2>
+        <p>DesireNET este o comunitate de chat în limba română. Poți participa la discuții pe canale publice sau poți deschide o conversație privată din lista de membri.</p>
+        <a class="quiet-link" href="/conversatii/">Vezi conversațiile <span aria-hidden="true">→</span></a>
+      </div>
+
+      <section class="chat-guide-answers" aria-labelledby="chat-guide-faq">
+        <h2 id="chat-guide-faq">Întrebări despre Chat Apropo</h2>
+        <details>
+          <summary>Cum intru pe chat?</summary>
+          <p>Alege un nickname și apasă „Intră pe chat”. Te poți conecta din browser pe telefon sau laptop. Nickname-ul este numele care apare lângă mesajele tale.</p>
+        </details>
+        <details>
+          <summary>Ce canale pot încerca?</summary>
+          <p>La conectare intri pe <strong>#trivia</strong> pentru întrebări și răspunsuri, pe <strong>#scrabble</strong> pentru jocuri de cuvinte și pe <strong>#modele</strong> pentru discuții cu comunitatea. Poți schimba canalul din meniul „Canale”.</p>
+        </details>
+        <details>
+          <summary>Cum îi scriu cuiva în privat?</summary>
+          <p>Deschide lista „Membri” și alege nickname-ul persoanei. Mesajele private apar în secțiunea „Mesaje private”.</p>
+        </details>
+      </section>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { isNickname, nicknameHint } from '@/lib/chat/channels';
+  import { readNickname, storeNickname } from '@/lib/chat/preferences';
+
+  const form = document.querySelector<HTMLFormElement>('#welcome-entry');
+  const input = document.querySelector<HTMLInputElement>('#nickname');
+  if (form && input) {
+    input.value = readNickname();
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    form.addEventListener('submit', (event) => {
+      const nickname = input.value.trim();
+      if (!isNickname(nickname)) {
+        event.preventDefault();
+        input.setCustomValidity(nicknameHint);
+        input.reportValidity();
+        return;
+      }
+
+      storeNickname(nickname);
+      if (readNickname() === nickname) {
+        event.preventDefault();
+        window.location.assign(form.action);
+      } else {
+        input.value = nickname;
+      }
+    });
+  }
+</script>
